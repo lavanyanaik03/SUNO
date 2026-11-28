@@ -1,1 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FAF7F2">
+  <meta name="description" content="SUNO - Your AI-powered eyes-free everyday companion.">
+  <title>SUNO | Eyes-Free Everyday Assistant</title>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="brand-logo">S</span>
+      <span>SUNO</span>
+    </a>
+
+    <div class="header-right">
+      <span class="header-label">
+        <span class="status-dot"></span>
+        YOUR ACCESSIBILITY COMPANION
+      </span>
+      <button id="helpButton" class="help-button" aria-label="Help">?</button>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+
+    <section class="hero">
+      <p class="eyebrow">A NEW WAY TO EXPERIENCE YOUR WORLD</p>
+
+      <h1>
+        Your world, <em>within reach.</em>
+      </h1>
+
+      <p>
+        See through sound. Understand your surroundings.
+        Just speak to SUNO, and let your everyday
+        environment become easier to understand.
+      </p>
+    </section>
+
+    <section class="dashboard">
+
+      <div class="main-card">
+
+        <div class="card-header">
+          <div>
+            <p class="eyebrow">YOUR PERSONAL AI ASSISTANT</p>
+            <h2>How can I help you today?</h2>
+          </div>
+
+          <span class="ready-label">
+            <span class="status-dot"></span>
+            <span id="statusText">Ready</span>
+          </span>
+        </div>
+
+        <div class="language-control">
+          <label for="languageSelect">Choose your language</label>
+
+          <select id="languageSelect">
+            <option value="en-IN">English</option>
+            <option value="hi-IN">Hindi</option>
+            <option value="kn-IN">Kannada</option>
+            <option value="te-IN">Telugu</option>
+            <option value="ta-IN">Tamil</option>
+          </select>
+        </div>
+
+        <div class="camera-box">
+
+          <video id="cameraVideo" autoplay muted playsinline></video>
+          <canvas id="captureCanvas" hidden></canvas>
+
+          <div id="cameraPlaceholder" class="camera-placeholder">
+            <div class="camera-icon">◉</div>
+            <h3>Your surroundings, understood.</h3>
+            <p>
+              Start your camera and capture an image
+              to let SUNO describe what is around you.
+            </p>
+          </div>
+
+          <span class="camera-label">
+            <span class="status-dot"></span>
+            CAMERA VIEW
+          </span>
+
+        </div>
+
+        <div class="camera-buttons">
+          <button id="startCameraButton" class="btn btn-secondary">
+            ▣ Start camera
+          </button>
+
+          <button id="captureButton" class="btn btn-primary" disabled>
+            ◎ Capture image
+          </button>
+        </div>
+
+        <div class="question-section">
+          <label for="questionInput">Ask SUNO anything</label>
+
+          <div class="input-wrapper">
+            <input
+              id="questionInput"
+              type="text"
+              maxlength="500"
+              placeholder="Example: What objects are in front of me?"
+            >
+
+            <button
+              id="micButton"
+              class="mic-button"
+              type="button"
+              aria-label="Start voice input"
+            >
+              🎙
+            </button>
+          </div>
+
+          <div class="quick-questions">
+            <button class="question-chip" data-prompt="Describe my surroundings in detail.">
+              Describe surroundings
+            </button>
+
+            <button class="question-chip" data-prompt="Read the visible text in this image.">
+              Read text
+            </button>
+
+            <button class="question-chip" data-prompt="Identify the objects in this image.">
+              Identify objects
+            </button>
+          </div>
+        </div>
+
+        <button id="askButton" class="btn ask-button" disabled>
+          ✦ Ask SUNO
+        </button>
+
+        <section class="answer-card" aria-live="polite">
+
+          <div class="answer-header">
+            <div>
+              <p class="eyebrow">YOUR VOICE ASSISTANT</p>
+              <h3>SUNO says</h3>
+            </div>
+
+            <button id="speakAgainButton" class="listen-button" disabled>
+              ▶ Listen again
+            </button>
+          </div>
+
+          <p id="responseText">
+            Hello! I'm SUNO. Capture an image and ask me
+            a question to get started.
+          </p>
+
+          <small id="responseMeta">
+            Your assistant is ready.
+          </small>
+
+        </section>
+
+      </div>
+
+      <aside class="sidebar">
+
+        <div class="side-card">
+          <p class="eyebrow">SIMPLE AS 1, 2, 3</p>
+          <h3>How SUNO works</h3>
+
+          <div class="step">
+            <span>01</span>
+            <div>
+              <strong>Capture</strong>
+              <p>Show SUNO your surroundings.</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <span>02</span>
+            <div>
+              <strong>Ask</strong>
+              <p>Speak or type a question.</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <span>03</span>
+            <div>
+              <strong>Listen</strong>
+              <p>Hear a simple AI description.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="side-card safety-card">
+          <span class="safety-symbol">!</span>
+          <div>
+            <h3>Your safety matters</h3>
+            <p>
+              SUNO is experimental. AI descriptions can
+              be inaccurate. Continue using your white
+              cane, guide dog or other mobility aids.
+            </p>
+          </div>
+        </div>
+
+        <div class="side-card privacy-card">
+          <p class="eyebrow">YOUR PRIVACY</p>
+          <p>
+            SUNO sends an image to the AI service only
+            after you choose to ask a question.
+          </p>
+        </div>
+
+      </aside>
+
+    </section>
+
+    <footer>
+      <span>© 2026 SUNO Prototype</span>
+      <span>Technology with accessibility at heart.</span>
+    </footer>
+
+  </main>
+
+  <dialog id="helpDialog">
+    <div class="dialog-header">
+      <h2>Welcome to SUNO</h2>
+      <button id="closeHelpButton" aria-label="Close">×</button>
+    </div>
+
+    <p>
+      SUNO is an experimental AI visual assistant
+      designed to help people understand their surroundings.
+    </p>
+
+    <ul>
+      <li>Allow camera and microphone permissions when needed.</li>
+      <li>Capture an image before asking a visual question.</li>
+      <li>Use Listen Again to repeat an answer.</li>
+      <li>Never depend on AI alone for navigation or emergencies.</li>
+    </ul>
+
+    <button id="understandButton" class="btn btn-primary">
+      Got it
+    </button>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
