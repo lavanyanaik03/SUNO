@@ -1,268 +1,723 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#FAF7F2">
-  <meta name="description" content="SUNO - Your AI-powered eyes-free everyday companion.">
-  <title>SUNO | Eyes-Free Everyday Assistant</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#FAF7F2">
 
-  <link rel="stylesheet" href="styles.css">
+    <meta name="description"
+        content="SUNO - Your AI-powered eyes-free everyday assistant.">
+
+    <title>SUNO | Your World, Within Reach</title>
+
+    <link rel="icon" href="logo.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
 
-  <a class="skip-link" href="#main">Skip to main content</a>
+    <a href="#main" class="skip-link">Skip to content</a>
 
-  <header class="topbar">
-    <a class="brand" href="#">
-      <span class="brand-logo">S</span>
-      <span>SUNO</span>
-    </a>
+    <!-- NAVBAR -->
 
-    <div class="header-right">
-      <span class="header-label">
-        <span class="status-dot"></span>
-        YOUR ACCESSIBILITY COMPANION
-      </span>
-      <button id="helpButton" class="help-button" aria-label="Help">?</button>
-    </div>
-  </header>
+    <header class="navbar">
 
-  <main id="main" class="container">
+        <a href="#" class="brand">
 
-    <section class="hero">
-      <p class="eyebrow">A NEW WAY TO EXPERIENCE YOUR WORLD</p>
+            <img src="logo.png" alt="SUNO logo">
 
-      <h1>
-        Your world, <em>within reach.</em>
-      </h1>
+            <span>SUNO</span>
 
-      <p>
-        See through sound. Understand your surroundings.
-        Just speak to SUNO, and let your everyday
-        environment become easier to understand.
-      </p>
-    </section>
+        </a>
 
-    <section class="dashboard">
+        <nav class="nav-links">
 
-      <div class="main-card">
+            <a href="#home">Home</a>
+            <a href="#assistant">Assistant</a>
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
 
-        <div class="card-header">
-          <div>
-            <p class="eyebrow">YOUR PERSONAL AI ASSISTANT</p>
-            <h2>How can I help you today?</h2>
-          </div>
+        </nav>
 
-          <span class="ready-label">
-            <span class="status-dot"></span>
-            <span id="statusText">Ready</span>
-          </span>
-        </div>
-
-        <div class="language-control">
-          <label for="languageSelect">Choose your language</label>
-
-          <select id="languageSelect">
-            <option value="en-IN">English</option>
-            <option value="hi-IN">Hindi</option>
-            <option value="kn-IN">Kannada</option>
-            <option value="te-IN">Telugu</option>
-            <option value="ta-IN">Tamil</option>
-          </select>
-        </div>
-
-        <div class="camera-box">
-
-          <video id="cameraVideo" autoplay muted playsinline></video>
-          <canvas id="captureCanvas" hidden></canvas>
-
-          <div id="cameraPlaceholder" class="camera-placeholder">
-            <div class="camera-icon">◉</div>
-            <h3>Your surroundings, understood.</h3>
-            <p>
-              Start your camera and capture an image
-              to let SUNO describe what is around you.
-            </p>
-          </div>
-
-          <span class="camera-label">
-            <span class="status-dot"></span>
-            CAMERA VIEW
-          </span>
-
-        </div>
-
-        <div class="camera-buttons">
-          <button id="startCameraButton" class="btn btn-secondary">
-            ▣ Start camera
-          </button>
-
-          <button id="captureButton" class="btn btn-primary" disabled>
-            ◎ Capture image
-          </button>
-        </div>
-
-        <div class="question-section">
-          <label for="questionInput">Ask SUNO anything</label>
-
-          <div class="input-wrapper">
-            <input
-              id="questionInput"
-              type="text"
-              maxlength="500"
-              placeholder="Example: What objects are in front of me?"
-            >
-
-            <button
-              id="micButton"
-              class="mic-button"
-              type="button"
-              aria-label="Start voice input"
-            >
-              🎙
-            </button>
-          </div>
-
-          <div class="quick-questions">
-            <button class="question-chip" data-prompt="Describe my surroundings in detail.">
-              Describe surroundings
-            </button>
-
-            <button class="question-chip" data-prompt="Read the visible text in this image.">
-              Read text
-            </button>
-
-            <button class="question-chip" data-prompt="Identify the objects in this image.">
-              Identify objects
-            </button>
-          </div>
-        </div>
-
-        <button id="askButton" class="btn ask-button" disabled>
-          ✦ Ask SUNO
+        <button class="nav-start" id="navStart">
+            Start SUNO →
         </button>
 
-        <section class="answer-card" aria-live="polite">
+    </header>
 
-          <div class="answer-header">
-            <div>
-              <p class="eyebrow">YOUR VOICE ASSISTANT</p>
-              <h3>SUNO says</h3>
+
+    <main id="main">
+
+        <!-- HERO -->
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    <span class="live-dot"></span>
+                    AI POWERED ACCESSIBILITY
+                </div>
+
+                <h1>
+                    Your world,<br>
+                    <span>within reach.</span>
+                </h1>
+
+                <p>
+                    Experience your surroundings differently.
+
+                    Speak to SUNO, understand your environment
+                    and make everyday interactions easier
+                    through the power of artificial intelligence.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <button class="primary-btn" id="heroStart">
+                        Meet SUNO →
+                    </button>
+
+                    <a href="#features" class="secondary-btn">
+                        Explore Features
+                    </a>
+
+                </div>
+
+                <div class="hero-note">
+                    Designed for accessibility. Powered by AI.
+                </div>
+
             </div>
 
-            <button id="speakAgainButton" class="listen-button" disabled>
-              ▶ Listen again
-            </button>
-          </div>
+            <div class="hero-visual">
 
-          <p id="responseText">
-            Hello! I'm SUNO. Capture an image and ask me
-            a question to get started.
-          </p>
+                <div class="hero-glow"></div>
 
-          <small id="responseMeta">
-            Your assistant is ready.
-          </small>
+                <div class="hero-logo-card">
+
+                    <img src="logo.png" alt="SUNO brand logo">
+
+                    <h2>SUNO</h2>
+
+                    <p>YOUR WORLD, WITHIN REACH</p>
+
+                    <div class="hero-wave">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                </div>
+
+            </div>
 
         </section>
 
-      </div>
 
-      <aside class="sidebar">
+        <!-- ASSISTANT -->
 
-        <div class="side-card">
-          <p class="eyebrow">SIMPLE AS 1, 2, 3</p>
-          <h3>How SUNO works</h3>
+        <section class="assistant-section" id="assistant">
 
-          <div class="step">
-            <span>01</span>
-            <div>
-              <strong>Capture</strong>
-              <p>Show SUNO your surroundings.</p>
+            <div class="section-heading">
+
+                <div class="eyebrow">YOUR PERSONAL COMPANION</div>
+
+                <h2>Meet your assistant.</h2>
+
+                <p>
+                    Listen, understand and explore your world
+                    with SUNO.
+                </p>
+
             </div>
-          </div>
 
-          <div class="step">
-            <span>02</span>
-            <div>
-              <strong>Ask</strong>
-              <p>Speak or type a question.</p>
+
+            <div class="assistant-layout">
+
+                <!-- MAIN ASSISTANT -->
+
+                <div class="assistant-card">
+
+                    <div class="assistant-top">
+
+                        <div>
+                            <span class="eyebrow">SUNO AI</span>
+                            <h3>Your assistant is here.</h3>
+                        </div>
+
+                        <span class="connection-status" id="connectionStatus">
+                            <span class="status-dot"></span>
+                            Ready
+                        </span>
+
+                    </div>
+
+
+                    <!-- AI ORB -->
+
+                    <div class="orb-container">
+
+                        <div class="orb-ring ring-one"></div>
+                        <div class="orb-ring ring-two"></div>
+
+                        <button class="ai-orb"
+                            id="orbButton"
+                            aria-label="Start SUNO voice assistant">
+
+                            <div class="orb-inner">
+                                <span>SU</span>
+                            </div>
+
+                        </button>
+
+                    </div>
+
+
+                    <h3 class="assistant-state" id="assistantState">
+                        Hello! I'm SUNO.
+                    </h3>
+
+                    <p class="assistant-subtitle" id="assistantSubtitle">
+                        Press the microphone and start talking.
+                    </p>
+
+
+                    <!-- CONTROLS -->
+
+                    <div class="assistant-controls">
+
+                        <button class="control-btn microphone-btn"
+                            id="micButton">
+
+                            🎙
+
+                            <span>Talk</span>
+
+                        </button>
+
+                        <button class="control-btn"
+                            id="wakeButton">
+
+                            ✦
+
+                            <span>Hey SUNO</span>
+
+                        </button>
+
+                        <button class="control-btn"
+                            id="stopButton">
+
+                            ■
+
+                            <span>Stop</span>
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- QUESTION INPUT -->
+
+                    <div class="question-box">
+
+                        <input
+                            type="text"
+                            id="questionInput"
+                            placeholder="Ask SUNO anything..."
+                            maxlength="500"
+                            aria-label="Ask SUNO a question">
+
+                        <button id="sendButton"
+                            aria-label="Send question">
+                            →
+                        </button>
+
+                    </div>
+
+
+                    <!-- LANGUAGE -->
+
+                    <div class="assistant-settings">
+
+                        <label for="languageSelect">
+                            Language
+                        </label>
+
+                        <select id="languageSelect">
+
+                            <option value="en-IN">English</option>
+                            <option value="hi-IN">Hindi</option>
+                            <option value="kn-IN">Kannada</option>
+                            <option value="te-IN">Telugu</option>
+                            <option value="ta-IN">Tamil</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- AUDIO SETTINGS -->
+
+                    <div class="audio-settings">
+
+                        <label for="volumeControl">
+                            Voice volume
+                            <span id="volumeValue">100%</span>
+                        </label>
+
+                        <input
+                            type="range"
+                            id="volumeControl"
+                            min="0"
+                            max="100"
+                            value="100">
+
+                        <label for="speedControl">
+                            Speaking speed
+                        </label>
+
+                        <select id="speedControl">
+
+                            <option value="0.75">Slow</option>
+                            <option value="0.9" selected>Normal</option>
+                            <option value="1.1">Fast</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CAMERA SIDE -->
+
+                <div class="vision-card">
+
+                    <div class="vision-header">
+
+                        <div>
+                            <span class="eyebrow">AI VISION</span>
+                            <h3>See your world.</h3>
+                        </div>
+
+                        <span class="camera-indicator" id="cameraStatus">
+                            Camera off
+                        </span>
+
+                    </div>
+
+
+                    <div class="camera-preview">
+
+                        <video
+                            id="cameraVideo"
+                            autoplay
+                            muted
+                            playsinline>
+                        </video>
+
+                        <canvas id="captureCanvas" hidden></canvas>
+
+                        <div class="camera-placeholder"
+                            id="cameraPlaceholder">
+
+                            <div class="camera-placeholder-icon">
+                                ◉
+                            </div>
+
+                            <h3>Your surroundings</h3>
+
+                            <p>
+                                Start the camera to let SUNO
+                                understand your surroundings.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="camera-controls">
+
+                        <button class="secondary-btn"
+                            id="startCamera">
+
+                            Start Camera
+
+                        </button>
+
+                        <button class="primary-btn"
+                            id="captureImage"
+                            disabled>
+
+                            Capture Image
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="camera-controls">
+
+                        <button class="secondary-btn"
+                            id="liveVision"
+                            disabled>
+
+                            Start Live Analysis
+
+                        </button>
+
+                        <button class="secondary-btn"
+                            id="stopCamera"
+                            disabled>
+
+                            Stop Camera
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- UPLOAD -->
+
+                    <div class="upload-area">
+
+                        <label for="imageUpload">
+                            <span>＋</span>
+                            Upload an image
+                        </label>
+
+                        <input
+                            type="file"
+                            id="imageUpload"
+                            accept="image/png,image/jpeg,image/webp">
+
+                        <img
+                            id="imagePreview"
+                            alt="Selected image preview"
+                            hidden>
+
+                        <button
+                            id="removeImage"
+                            class="text-button"
+                            hidden>
+
+                            Remove image
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- IMAGE ACTIONS -->
+
+                    <div class="vision-actions">
+
+                        <button data-task="describe">
+                            Describe Scene
+                        </button>
+
+                        <button data-task="objects">
+                            Identify Objects
+                        </button>
+
+                        <button data-task="read">
+                            Read Text
+                        </button>
+
+                    </div>
+
+                </div>
+
             </div>
-          </div>
 
-          <div class="step">
-            <span>03</span>
-            <div>
-              <strong>Listen</strong>
-              <p>Hear a simple AI description.</p>
+
+            <!-- RESPONSE -->
+
+            <div class="response-card">
+
+                <div class="response-header">
+
+                    <div>
+                        <span class="eyebrow">AI RESPONSE</span>
+                        <h3>SUNO says</h3>
+                    </div>
+
+                    <div class="response-controls">
+
+                        <button id="listenAgain" disabled>
+                            ▶ Listen Again
+                        </button>
+
+                        <button id="copyResponse" disabled>
+                            Copy
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div id="responseText" aria-live="polite">
+
+                    Hello! I'm SUNO, your everyday AI
+                    companion. How can I help you today?
+
+                </div>
+
+                <small id="responseInfo">
+                    Your assistant is ready.
+                </small>
+
             </div>
-          </div>
-        </div>
 
-        <div class="side-card safety-card">
-          <span class="safety-symbol">!</span>
-          <div>
-            <h3>Your safety matters</h3>
+
+            <!-- HISTORY -->
+
+            <div class="history-card">
+
+                <div class="response-header">
+
+                    <div>
+                        <span class="eyebrow">YOUR ACTIVITY</span>
+                        <h3>Conversation history</h3>
+                    </div>
+
+                    <button id="clearHistory">
+                        Clear history
+                    </button>
+
+                </div>
+
+                <div id="historyList">
+                    <p class="empty-history">
+                        Your conversations will appear here.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FEATURES -->
+
+        <section class="features-section" id="features">
+
+            <div class="section-heading">
+
+                <span class="eyebrow">WHAT SUNO CAN DO</span>
+
+                <h2>Technology that listens.</h2>
+
+                <p>
+                    Designed to make everyday visual
+                    information more accessible.
+                </p>
+
+            </div>
+
+
+            <div class="feature-grid">
+
+                <article class="feature-card">
+
+                    <span class="feature-icon">🎙</span>
+
+                    <h3>Voice Assistant</h3>
+
+                    <p>
+                        Talk naturally with SUNO instead
+                        of typing your questions.
+                    </p>
+
+                </article>
+
+
+                <article class="feature-card">
+
+                    <span class="feature-icon">👁</span>
+
+                    <h3>AI Vision</h3>
+
+                    <p>
+                        Understand surroundings through
+                        AI-powered image analysis.
+                    </p>
+
+                </article>
+
+
+                <article class="feature-card">
+
+                    <span class="feature-icon">📖</span>
+
+                    <h3>Smart Text Reader</h3>
+
+                    <p>
+                        Extract and read text from books,
+                        notices and documents.
+                    </p>
+
+                </article>
+
+
+                <article class="feature-card">
+
+                    <span class="feature-icon">📦</span>
+
+                    <h3>Object Recognition</h3>
+
+                    <p>
+                        Identify everyday objects and
+                        understand visible details.
+                    </p>
+
+                </article>
+
+
+                <article class="feature-card">
+
+                    <span class="feature-icon">🌐</span>
+
+                    <h3>Indian Languages</h3>
+
+                    <p>
+                        Interact using English, Kannada,
+                        Hindi, Telugu and Tamil.
+                    </p>
+
+                </article>
+
+
+                <article class="feature-card">
+
+                    <span class="feature-icon">🔊</span>
+
+                    <h3>Spoken Responses</h3>
+
+                    <p>
+                        Listen to AI descriptions with
+                        adjustable speech settings.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ACCESSIBILITY SETTINGS -->
+
+        <section class="accessibility-section">
+
+            <div class="section-heading">
+
+                <span class="eyebrow">MADE FOR EVERYONE</span>
+
+                <h2>Your comfort matters.</h2>
+
+            </div>
+
+
+            <div class="accessibility-card">
+
+                <button id="increaseText">
+                    A+ Increase Text
+                </button>
+
+                <button id="decreaseText">
+                    A- Decrease Text
+                </button>
+
+                <button id="contrastButton">
+                    High Contrast
+                </button>
+
+                <button id="motionButton">
+                    Reduce Motion
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT -->
+
+        <section class="about-section" id="about">
+
+            <span class="eyebrow">OUR PURPOSE</span>
+
+            <h2>Making the world easier to understand.</h2>
+
             <p>
-              SUNO is experimental. AI descriptions can
-              be inaccurate. Continue using your white
-              cane, guide dog or other mobility aids.
+                SUNO is an experimental AI-powered accessibility
+                project designed to help blind and visually
+                impaired people understand visual information
+                through natural voice interaction and AI vision.
+
+                Our goal is to make everyday technology
+                more inclusive, approachable and accessible.
             </p>
-          </div>
+
+            <div class="about-tagline">
+                LISTEN. SEE. UNDERSTAND.
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="footer-brand">
+
+            <img src="logo.png" alt="SUNO logo">
+
+            <span>SUNO</span>
+
         </div>
 
-        <div class="side-card privacy-card">
-          <p class="eyebrow">YOUR PRIVACY</p>
-          <p>
-            SUNO sends an image to the AI service only
-            after you choose to ask a question.
-          </p>
-        </div>
+        <p>Your World, Within Reach.</p>
 
-      </aside>
+        <p class="footer-disclaimer">
+            SUNO is an experimental AI assistant.
+            It does not replace mobility aids or
+            professional assistance.
+        </p>
 
-    </section>
+        <small>© 2026 SUNO. All rights reserved.</small>
 
-    <footer>
-      <span>© 2026 SUNO Prototype</span>
-      <span>Technology with accessibility at heart.</span>
     </footer>
 
-  </main>
 
-  <dialog id="helpDialog">
-    <div class="dialog-header">
-      <h2>Welcome to SUNO</h2>
-      <button id="closeHelpButton" aria-label="Close">×</button>
-    </div>
+    <!-- TOAST -->
 
-    <p>
-      SUNO is an experimental AI visual assistant
-      designed to help people understand their surroundings.
-    </p>
+    <div id="toast" class="toast" role="status"></div>
 
-    <ul>
-      <li>Allow camera and microphone permissions when needed.</li>
-      <li>Capture an image before asking a visual question.</li>
-      <li>Use Listen Again to repeat an answer.</li>
-      <li>Never depend on AI alone for navigation or emergencies.</li>
-    </ul>
 
-    <button id="understandButton" class="btn btn-primary">
-      Got it
-    </button>
-  </dialog>
-
-  <div id="toast" class="toast" role="status"></div>
-
-  <script src="config.js"></script>
-  <script src="app.js"></script>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
 
 </body>
+
 </html>
