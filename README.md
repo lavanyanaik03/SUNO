@@ -1,25 +1,30 @@
-# SUNO - Eyes-Free Everyday Assistant
+# SUNO – Eyes-Free Everyday Assistant
 
-SUNO is an AI-powered visual assistance website designed
-to help blind and visually impaired people understand
-their everyday surroundings.
+### Your World, Within Reach.
+
+SUNO is an AI-powered accessibility website
+designed primarily for blind and visually
+impaired people in India.
 
 ## Project Vision
 
-To make everyday visual information more accessible
-through natural voice interaction and AI-powered image
-understanding.
+To make everyday visual information more
+accessible through artificial intelligence,
+camera understanding and natural voice interaction.
 
 ## Features
 
-- AI-powered image descriptions
-- Everyday object identification
-- Text recognition from captured images
-- Camera-based visual input
-- Voice-based questions
+- AI-powered visual descriptions
+- Camera assistance
+- Image uploads
+- Object recognition
+- Smart text reader
+- Voice questions
 - Spoken AI responses
-- Multiple Indian language options
-- Responsive accessibility-focused interface
+- Experimental Hey SUNO activation
+- Indian language options
+- Conversation history
+- Accessibility settings
 
 ## Technology Stack
 
@@ -53,35 +58,32 @@ SUNO/
 - styles.css
 - app.js
 - config.js
+- logo.png
+- README.md
 - backend/
   - worker.js
   - wrangler.toml
 
-## Setup
+## Security
 
-1. Clone or download this repository.
-2. Open the project in VS Code.
-3. Configure the Cloudflare Worker.
-4. Add your Gemini API key as a Cloudflare secret.
-5. Deploy the Worker.
-6. Add the Worker URL to config.js.
-7. Enable GitHub Pages.
+The Gemini API key is stored as a
+Cloudflare Worker secret.
 
-## Important Safety Notice
+It must never be placed in frontend JavaScript
+or committed to GitHub.
 
-SUNO is an experimental prototype.
-AI descriptions may contain errors.
-It is not a replacement for mobility aids,
-professional assistance or safe navigation tools.
+## Safety
 
-## Future Enhancements
+SUNO is an experimental accessibility prototype.
 
-- Live video understanding
-- Real-time object detection
-- Improved multilingual voice interaction
-- Offline accessibility features
-- Navigation assistance with verified safety systems
+AI descriptions may be inaccurate.
+It does not replace a white cane, guide dog
+or professional assistance.
 
-## Project Name
+## Future Scope
 
-SUNO - Your Eyes-Free Everyday Companion.
+- Gemini Live conversations
+- Improved wake-word recognition
+- Real-time audio/video streaming
+- Advanced multilingual support
+- Improved visual assistance
