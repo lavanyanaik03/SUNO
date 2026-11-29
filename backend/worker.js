@@ -1,212 +1,445 @@
+const LANGUAGES = {
+
+    "en-IN": "English",
+    "hi-IN": "Hindi",
+    "kn-IN": "Kannada",
+    "te-IN": "Telugu",
+    "ta-IN": "Tamil"
+
+};
+
+
 export default {
-  async fetch(request, env) {
 
-    const origin = request.headers.get("Origin") || "";
-    const allowedOrigin = env.ALLOWED_ORIGIN || "";
+    async fetch(request, env) {
 
-    const originAllowed =
-      origin === allowedOrigin && allowedOrigin !== "";
+        const url = new URL(request.url);
 
-    const corsHeaders = {
-      "Access-Control-Allow-Origin": originAllowed
-        ? allowedOrigin
-        : "null",
-      "Access-Control-Allow-Methods": "POST, OPTIONS",
-      "Access-Control-Allow-Headers": "Content-Type",
-      "Vary": "Origin"
-    };
+        const origin = request.headers.get("Origin") || "";
 
-    function json(data, status = 200) {
-      return new Response(JSON.stringify(data), {
-        status,
-        headers: {
-          ...corsHeaders,
-          "Content-Type": "application/json",
-          "Cache-Control": "no-store"
+        const allowedOrigins = (
+            env.ALLOWED_ORIGINS || ""
+        )
+            .split(",")
+            .map(value => value.trim())
+            .filter(Boolean);
+
+
+        const originAllowed =
+            allowedOrigins.includes(origin);
+
+
+        const headers = {
+
+            "Access-Control-Allow-Origin":
+                originAllowed ? origin : "null",
+
+            "Access-Control-Allow-Methods":
+                "GET, POST, OPTIONS",
+
+            "Access-Control-Allow-Headers":
+                "Content-Type",
+
+            "Vary": "Origin"
+
+        };
+
+
+        function json(data, status = 200) {
+
+            return new Response(
+                JSON.stringify(data),
+                {
+
+                    status,
+
+                    headers: {
+
+                        ...headers,
+
+                        "Content-Type": "application/json",
+
+                        "Cache-Control": "no-store"
+
+                    }
+
+                }
+            );
+
         }
-      });
-    }
 
-    if (request.method === "OPTIONS") {
-      if (!originAllowed) {
-        return new Response(null, { status: 403 });
-      }
 
-      return new Response(null, {
-        status: 204,
-        headers: corsHeaders
-      });
-    }
+        // PREFLIGHT
 
-    const url = new URL(request.url);
+        if (request.method === "OPTIONS") {
 
-    if (url.pathname !== "/describe" || request.method !== "POST") {
-      return json({ error: "Endpoint not found." }, 404);
-    }
+            if (!originAllowed) {
 
-    if (!originAllowed) {
-      return json({ error: "Website origin not allowed." }, 403);
-    }
+                return new Response(null, {
+                    status: 403
+                });
 
-    if (!env.GEMINI_API_KEY) {
-      return json({ error: "Gemini API key is missing." }, 500);
-    }
+            }
 
-    try {
+            return new Response(null, {
 
-      const body = await request.json();
+                status: 204,
 
-      const {
-        imageBase64,
-        mimeType,
-        question,
-        language
-      } = body;
+                headers
 
-      if (
-        typeof imageBase64 !== "string" ||
-        imageBase64.length < 100
-      ) {
-        return json({ error: "Please provide a valid image." }, 400);
-      }
+            });
 
-      if (imageBase64.length > 8000000) {
-        return json({ error: "Image is too large." }, 413);
-      }
+        }
 
-      const supportedTypes = [
-        "image/jpeg",
-        "image/png",
-        "image/webp"
-      ];
 
-      if (!supportedTypes.includes(mimeType)) {
-        return json({ error: "Unsupported image format." }, 400);
-      }
+        // HEALTH CHECK
 
-      const languageNames = {
-        "en-IN": "English",
-        "hi-IN": "Hindi",
-        "kn-IN": "Kannada",
-        "te-IN": "Telugu",
-        "ta-IN": "Tamil"
-      };
+        if (
+            request.method === "GET" &&
+            url.pathname === "/api/health"
+        ) {
 
-      const selectedLanguage =
-        languageNames[language] || "English";
+            return json({
 
-      const safeQuestion =
-        typeof question === "string"
-          ? question.slice(0, 500)
-          : "Describe this image.";
+                status: "online",
 
-      const prompt = `
-You are SUNO, an AI visual assistance companion
-for blind and visually impaired people in India.
+                service: "SUNO AI",
+
+                configured: Boolean(env.GEMINI_API_KEY)
+
+            });
+
+        }
+
+
+        // ROUTE CHECK
+
+        if (
+            request.method !== "POST" ||
+            url.pathname !== "/api/describe"
+        ) {
+
+            return json({
+                error: "Endpoint not found."
+            }, 404);
+
+        }
+
+
+        // SECURITY
+
+        if (!originAllowed) {
+
+            return json({
+                error: "Website origin is not allowed."
+            }, 403);
+
+        }
+
+
+        if (!env.GEMINI_API_KEY) {
+
+            return json({
+                error: "Gemini API key is not configured."
+            }, 500);
+
+        }
+
+
+        // REQUEST SIZE
+
+        const contentLength =
+            Number(request.headers.get("Content-Length") || 0);
+
+        if (contentLength > 9_000_000) {
+
+            return json({
+                error: "Image request is too large."
+            }, 413);
+
+        }
+
+
+        try {
+
+            const body = await request.json();
+
+
+            const {
+
+                imageBase64,
+
+                mimeType,
+
+                question,
+
+                task,
+
+                language
+
+            } = body;
+
+
+            // VALIDATION
+
+            if (
+                typeof imageBase64 !== "string" ||
+                imageBase64.length < 100
+            ) {
+
+                return json({
+                    error: "A valid image is required."
+                }, 400);
+
+            }
+
+
+            if (imageBase64.length > 8_000_000) {
+
+                return json({
+                    error: "Image is too large."
+                }, 413);
+
+            }
+
+
+            const supportedTypes = [
+
+                "image/jpeg",
+                "image/png",
+                "image/webp"
+
+            ];
+
+
+            if (!supportedTypes.includes(mimeType)) {
+
+                return json({
+                    error: "Unsupported image format."
+                }, 400);
+
+            }
+
+
+            if (!/^[A-Za-z0-9+/]+=*$/.test(imageBase64)) {
+
+                return json({
+                    error: "Invalid image data."
+                }, 400);
+
+            }
+
+
+            const selectedLanguage =
+                LANGUAGES[language] || "English";
+
+
+            const selectedTask = [
+
+                "describe",
+                "objects",
+                "read"
+
+            ].includes(task) ? task : "describe";
+
+
+            const safeQuestion =
+                typeof question === "string"
+                    ? question.slice(0, 500)
+                    : "Describe this image.";
+
+
+            const taskInstructions = {
+
+                describe:
+                    "Describe the visible surroundings, important objects and overall scene.",
+
+                objects:
+                    "Identify the everyday objects that are clearly visible. Explain their appearance and relative positions only when supported by the image.",
+
+                read:
+                    "Read and transcribe all clearly visible text. Preserve the original wording. Indicate unclear or unreadable portions rather than guessing."
+
+            };
+
+
+            const prompt = `
+
+You are SUNO, an AI-powered accessibility assistant
+designed primarily for blind and visually impaired
+people in India.
 
 Respond in ${selectedLanguage}.
 
-The user's question is:
+USER QUESTION:
 ${safeQuestion}
 
-YOUR TASK:
+TASK:
+${taskInstructions[selectedTask]}
 
-1. Describe the surroundings clearly.
-2. Identify visible everyday objects.
-3. Read visible text when requested.
-4. Describe object positions only when visually supported.
-5. Use simple, natural and friendly language.
-6. Keep the answer concise and suitable for spoken playback.
-7. Never invent objects or details.
-8. If an image is blurry or unclear, explain that.
-9. Never claim that an environment or route is safe.
-10. Never give instructions for crossing roads or navigating hazards.
+IMPORTANT INSTRUCTIONS:
 
-SAFETY:
-You are an experimental AI assistant.
-Your visual descriptions may be inaccurate.
-Encourage users to continue using their mobility aids
-and verify important information.
+1. Describe only information supported by the image.
+2. Never invent objects, people, text or details.
+3. Use simple and natural language.
+4. Keep the answer concise and suitable for spoken playback.
+5. Describe positions only when clearly visible.
+6. If the image is blurry, say so.
+7. If text cannot be read, explain that.
+8. Distinguish visual observations from assumptions.
+9. Do not identify people by name.
+10. Do not claim that a road, staircase or route is safe.
+11. Never guarantee obstacle detection.
+12. Never replace mobility aids or professional assistance.
+
+For safety-related questions, explain uncertainty
+and encourage the user to rely on established
+mobility aids and appropriate assistance.
+
+Speak in a friendly, calm and respectful manner.
+
 `;
 
-      const model =
-        env.GEMINI_MODEL || "gemini-2.5-flash";
 
-      const apiUrl =
-        "https://generativelanguage.googleapis.com/v1beta/models/" +
-        model +
-        ":generateContent";
+            // GEMINI REQUEST
 
-      const geminiResponse = await fetch(apiUrl, {
-        method: "POST",
+            const model =
+                env.GEMINI_MODEL || "gemini-3.6-flash";
 
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": env.GEMINI_API_KEY
-        },
 
-        body: JSON.stringify({
-          contents: [
-            {
-              role: "user",
-              parts: [
-                {
-                  inlineData: {
-                    mimeType: mimeType,
-                    data: imageBase64
-                  }
+            const apiURL =
+                `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+
+
+            const geminiResponse = await fetch(apiURL, {
+
+                method: "POST",
+
+                headers: {
+
+                    "Content-Type": "application/json",
+
+                    "x-goog-api-key": env.GEMINI_API_KEY
+
                 },
-                {
-                  text: prompt
-                }
-              ]
+
+                body: JSON.stringify({
+
+                    contents: [
+
+                        {
+
+                            role: "user",
+
+                            parts: [
+
+                                {
+
+                                    inlineData: {
+
+                                        mimeType,
+
+                                        data: imageBase64
+
+                                    }
+
+                                },
+
+                                {
+
+                                    text: prompt
+
+                                }
+
+                            ]
+
+                        }
+
+                    ],
+
+                    generationConfig: {
+
+                        temperature: 0.2,
+
+                        maxOutputTokens: 700
+
+                    }
+
+                })
+
+            });
+
+
+            const result = await geminiResponse.json();
+
+
+            if (!geminiResponse.ok) {
+
+                console.error(
+                    "Gemini API status:",
+                    geminiResponse.status
+                );
+
+                return json({
+
+                    error:
+                        result?.error?.message ||
+                        "Gemini could not analyse the image."
+
+                }, 502);
+
             }
-          ],
 
-          generationConfig: {
-            temperature: 0.25,
-            maxOutputTokens: 450
-          }
-        })
-      });
 
-      const result = await geminiResponse.json();
+            const answer = (
 
-      if (!geminiResponse.ok) {
-        console.error("Gemini error:", result);
+                result?.candidates?.[0]?.content?.parts || []
 
-        return json({
-          error:
-            result?.error?.message ||
-            "Gemini could not process the image."
-        }, 502);
-      }
+            )
 
-      const answer = (
-        result?.candidates?.[0]?.content?.parts || []
-      )
-        .map(part => part.text || "")
-        .join(" ")
-        .trim();
+                .map(part => part.text || "")
 
-      if (!answer) {
-        return json({
-          error: "No readable answer was received."
-        }, 502);
-      }
+                .join(" ")
 
-      return json({
-        answer: answer
-      });
+                .trim();
 
-    } catch (error) {
 
-      console.error("SUNO error:", error);
+            if (!answer) {
 
-      return json({
-        error: "Something went wrong. Please try again."
-      }, 500);
+                return json({
+
+                    error:
+                        "SUNO could not generate a readable answer."
+
+                }, 502);
+
+            }
+
+
+            return json({
+
+                answer,
+
+                language: selectedLanguage,
+
+                task: selectedTask
+
+            });
+
+
+        } catch (error) {
+
+            console.error("SUNO backend error:", error);
+
+            return json({
+
+                error:
+                    "Something went wrong. Please try again."
+
+            }, 500);
+
+        }
 
     }
-  }
+
 };
